@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Wishlist Sophia</title>
+<meta name="claude:search" content="Lista de desejos compartilhável. O dono cadastra produtos com link e preço (com a data da conferência), vê ofertas mais baratas em outras lojas e sugestões de semelhantes quando esgota. Quem recebe o link marca o que já comprou, sem que o dono saiba quem marcou. Parecida com lista de presentes ou chá de bebê. O dono edita e remove itens. A aba Comprados lista o que já foi marcado. Cada item tem foto; convidados filtram por tipo e preço. Visual vintage claro, bege amarelado com rosa pastel e azul bebê.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#241f1a;--mut:#7a6f63;--bd:#e8e0d4;--ac:#c2410c;--acbg:#fff1e8;--ok:#15803d;--okbg:#e7f6ec;--bad:#b91c1c;--badbg:#fdecec;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171310;--card:#221c17;--tx:#f3ece4;--mut:#a89b8c;--bd:#3a3029;--ac:#fb923c;--acbg:#33211a;--ok:#4ade80;--okbg:#17301f;--bad:#f87171;--badbg:#3a1c1c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171310;--card:#221c17;--tx:#f3ece4;--mut:#a89b8c;--bd:#3a3029;--ac:#fb923c;--acbg:#33211a;--ok:#4ade80;--okbg:#17301f;--bad:#f87171;--badbg:#3a1c1c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:4px 0 2px}
+.sub{color:var(--mut);margin:0 0 18px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1 1 140px}
+input{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+button,a.btn{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;text-decoration:none;display:inline-block}
+button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+button:disabled{opacity:.5}
+.name{font-weight:600;font-size:1.05rem;margin:0}
+.store{color:var(--mut);font-size:.85rem}
+.price{font-size:1.25rem;font-weight:700;margin:6px 0}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78rem;font-weight:600;margin-right:6px}
+.t-bad{background:var(--badbg);color:var(--bad)}.t-ok{background:var(--okbg);color:var(--ok)}
+.bought{opacity:.62}
+.sim{margin-top:10px;padding:10px;border-radius:10px;background:var(--acbg);font-size:.92rem}
+.sim a{color:var(--ac);font-weight:600}
+.sim li{margin:6px 0}
+.note{color:var(--mut);font-size:.84rem;margin-top:8px}
+.empty{text-align:center;color:var(--mut);padding:28px 8px}
+.msg{color:var(--bad);font-size:.88rem;margin-top:6px}
+:root{--bg:#ffe1ec;--stripe:#ffc6da;--card:#fff6c8;--inp:#fffdf0;--tx:#4a2a38;--mut:#8c6478;--bd:#f2a0bf;--ac:#b83a73;--acbg:#d9ebfb;--ok:#2b5f8f;--okbg:#c8e2f8;--bad:#a62d5c;--badbg:#ffcfe0;--h1:#c2457f;--h1sh:#fff3a8;--star:#ffe66d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d121a;--stripe:#2a1824;--card:#2c1d28;--inp:#1d121a;--tx:#ffeaf2;--mut:#d9b0c4;--bd:#e89bbb;--ac:#ffb5d2;--acbg:#243650;--ok:#b5d9f7;--okbg:#27405c;--bad:#ffb9cc;--badbg:#4d2338;--h1:#fff0a6;--h1sh:#c2457f;--star:#ffe66d}}
+:root[data-theme="dark"]{--bg:#1d121a;--stripe:#2a1824;--card:#2c1d28;--inp:#1d121a;--tx:#ffeaf2;--mut:#d9b0c4;--bd:#e89bbb;--ac:#ffb5d2;--acbg:#243650;--ok:#b5d9f7;--okbg:#27405c;--bad:#ffb9cc;--badbg:#4d2338;--h1:#fff0a6;--h1sh:#c2457f;--star:#ffe66d}
+body{background:repeating-linear-gradient(90deg,var(--bg) 0 24px,var(--stripe) 24px 31px);font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+main{padding-top:28px}
+h1{font:400 3.2rem/1.1 'Pinyon Script','Snell Roundhand','Apple Chancery',cursive;color:var(--h1);text-shadow:2px 2px 0 var(--h1sh);text-align:center;margin:6px 0 0}
+.orn{text-align:center;color:var(--ac);letter-spacing:.5em;font-size:.8rem;margin-bottom:6px}
+.sub{text-align:center;font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:1.05rem}
+.card{position:relative;border:2px solid var(--bd);border-radius:18px;outline:1.5px dashed var(--bd);outline-offset:-8px;box-shadow:5px 5px 0 var(--bd);padding:18px 18px 16px;margin-bottom:20px}
+.card::after{content:"★";position:absolute;top:-14px;right:18px;font-size:1.6rem;color:var(--star);-webkit-text-stroke:1.5px var(--bd);pointer-events:none}
+input{background:var(--inp);border:1.5px solid var(--bd);border-radius:12px}
+button,a.btn{border-radius:99px;border:1.5px solid var(--tx);background:var(--inp);color:var(--tx);padding:8px 15px}
+button.pri{background:#f6b0ca;border-color:var(--tx);color:#4a2a38}
+button.ok{background:#bddcf6;border-color:var(--tx);color:#2a4a6b}
+.name{font:italic 400 1.4rem/1.25 'IM Fell English',Georgia,serif}
+.store{letter-spacing:.04em}
+.price{font:400 1.7rem 'IM Fell English',Georgia,serif;color:var(--ac)}
+.tag{border:1px solid currentColor}
+.tag::before{content:"✦ "}
+.sim{border:1.5px dashed var(--bd);border-radius:14px}
+.empty{font:italic 400 1.1rem 'IM Fell English',Georgia,serif}
+.empty::before{content:"♡";display:block;font-size:2.2rem;color:var(--ac)}
+#foot{text-align:center;font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:.95rem}
+select{padding:9px 10px;border:1.5px solid var(--bd);border-radius:12px;background:var(--inp);color:var(--tx);font:inherit;flex:1 1 130px}
+#admin{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;margin-bottom:14px}
+#admin summary{list-style:none;cursor:pointer;display:block;text-align:center;padding:10px;border:1.5px solid var(--tx);border-radius:99px;background:#f6b0ca;color:#4a2a38;font-weight:600;box-shadow:3px 3px 0 var(--bd)}
+#admin summary::-webkit-details-marker{display:none}
+#admin[open] .card{max-height:65vh;overflow:auto;margin:10px 0 0}
+.filters{margin-bottom:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border-radius:99px;padding:6px 14px;font-size:.92rem}
+.chip.on{background:#bddcf6;color:#2a4a6b;font-weight:600}
+.chk{display:flex;align-items:center;gap:6px;font-size:.92rem;flex:1 1 150px}
+.chk input{width:auto}
+.ph{float:left;width:86px;height:120px;object-fit:contain;border-radius:8px;border:1.5px solid var(--bd);margin:0 14px 8px 0;background:var(--inp)}
+.card .row,.sim{clear:both}
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#f9f1da;--stripe:#f2e5c3;--card:#fffbea;--inp:#fffdf4;--tx:#4a2a38;--mut:#7a5468;--bd:#f2a0bf;--ac:#b83a73;--acbg:#dcecfb;--ok:#2b5f8f;--okbg:#c8e2f8;--bad:#a62d5c;--badbg:#ffcfe0;--h1:#c2457f;--h1sh:#fff8d0;--star:#ffe66d;color-scheme:light}
+.t-pend{background:#fff0a8;color:#6b5400}
+.chk{display:none}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&display=swap">
+</head>
+<body>
+<main>
+<h1>Wishlist Sophia</h1>
+<div class="orn" aria-hidden="true">✦ ♡ ✦</div>
+<p class="sub" id="sub">Carregando…</p>
+<details id="admin" hidden><summary>+ Adicionar item</summary>
+  <div class="card">
+    <div class="row">
+      <div class="grow" style="flex-basis:100%"><input id="fn" placeholder="Nome (opcional se tiver link)"></div>
+      <div class="grow"><input id="fu" placeholder="Cole o link aqui" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+      <div style="width:130px"><input id="fp" placeholder="Preço (R$)" inputmode="decimal"></div>
+      <select id="fc" aria-label="Tipo"><option>Livros</option><option>Eletrônicos</option><option>Casa</option><option>Moda</option><option>Beleza</option><option>Outros</option></select>
+      <button class="pri" id="add">Adicionar</button>
+    </div>
+    <div class="msg" id="fm"></div>
+    <div class="note">Só o link? Salve e me peça no chat: “preenche os pendentes”. A página não abre outras lojas, quem lê o link sou eu.</div>
+  </div>
+</details>
+<div class="chips" id="tabs" hidden></div>
+<div class="filters" id="filters" hidden>
+  <div class="chips" id="chips"></div>
+  <div class="row">
+    <select id="fprice" aria-label="Faixa de preço"><option value="">Qualquer preço</option><option value="0-50">Até R$ 50</option><option value="50-100">R$ 50 a 100</option><option value="100-200">R$ 100 a 200</option><option value="200-">Acima de R$ 200</option></select>
+    <select id="fsort" aria-label="Ordem"><option value="">Ordem da lista</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option></select>
+    <label class="chk"><input type="checkbox" id="fhide"> Esconder comprados</label>
+  </div>
+</div>
+<div id="list"></div>
+<p class="note" id="foot" hidden>🔒 Ao marcar “já comprei”, a página só guarda que o item foi comprado, nunca quem marcou.</p>
+</main>
+<script>
+(function(){
+var items=[],marks=new Set(),canEdit=false,db=null,sample=null,sims={},confirmDel=null,loaded=false,fcat='Todos',fprice='',fsort='',fhide=false,editId=null,editEl=null,tab='list';
+var brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+function h(t,a){var e=document.createElement(t);for(var k in (a||{})){var v=a[k];if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else if(v!=null&&v!==false)e.setAttribute(k,v)}
+for(var i=2;i<arguments.length;i++){[].concat(arguments[i]).forEach(function(c){if(c!=null&&c!==false)e.append(c)})}return e}
+function safe(u){try{var x=new URL(u);return x.protocol==='https:'?x.href:null}catch(e){return null}}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}}
+function sub(t){document.getElementById('sub').textContent=t}
+function render(){
+  var L=document.getElementById('list');L.replaceChildren();
+  document.getElementById('admin').hidden=!canEdit;
+  document.getElementById('foot').hidden=canEdit||!items.length;
+  document.getElementById('filters').hidden=!items.length||tab==='bought';
+  var nb=items.filter(function(it){return marks.has(it.id)}).length,tb=document.getElementById('tabs');tb.hidden=!items.length;tb.replaceChildren(h('button',{class:'chip'+(tab==='list'?' on':''),onclick:function(){tab='list';render()}},'Lista'),h('button',{class:'chip'+(tab==='bought'?' on':''),onclick:function(){tab='bought';render()}},'Comprados ('+nb+')'));
+  if(!loaded)return;
+  sub(canEdit?'Você é o dono. Seus convidados marcam o que já compraram, sem você saber quem.':'Marque o que você já comprou. Itens marcados ficam indisponíveis para os outros.');
+  if(!items.length){L.append(h('div',{class:'empty'},canEdit?'Sua lista está vazia. Adicione o primeiro produto acima.':'Ainda não há itens nesta lista.'));return}
+  var cats=['Todos'];items.forEach(function(it){var k=it.cat||'Outros';if(cats.indexOf(k)<0)cats.push(k)});
+  if(cats.indexOf(fcat)<0)fcat='Todos';
+  var cb=document.getElementById('chips');cb.replaceChildren();
+  cats.forEach(function(k){cb.append(h('button',{class:'chip'+(k===fcat?' on':''),onclick:function(){fcat=k;render()}},k))});
+  var rg=fprice?fprice.split('-'):null,lo=rg?+rg[0]:0,hi=rg&&rg[1]!==''?+rg[1]:Infinity;
+  var vis=items.filter(function(it){
+    if(tab==='bought')return marks.has(it.id);if(marks.has(it.id))return false;if(fcat!=='Todos'&&(it.cat||'Outros')!==fcat)return false;
+    if(fhide&&marks.has(it.id))return false;
+    if(rg&&(typeof it.price!=='number'||it.price<lo||it.price>hi))return false;
+    return true});
+  vis.sort(function(a,b){if(fsort){var pa=typeof a.price==='number'?a.price:Infinity,pb=typeof b.price==='number'?b.price:Infinity;return fsort==='asc'?pa-pb:(pb===Infinity?-1:pa===Infinity?1:pb-pa)}return (a.createdAt||0)-(b.createdAt||0)});
+  if(!vis.length)L.append(h('div',{class:'empty'},tab==='bought'?'Nada foi marcado como comprado ainda.':'Nenhum item com esses filtros.'));
+  vis.forEach(function(it){
+    if(editId===it.id&&editEl){L.append(editEl);return}
+    var bought=marks.has(it.id),link=safe(it.url);
+    var c=h('div',{class:'card'+(bought?' bought':'')});
+    if(typeof it.img==='string'&&(it.img.indexOf('data:image/jpeg;base64,')===0||it.img.indexOf('/_blob/')===0))c.append(h('img',{class:'ph',src:it.img,alt:it.name||'',loading:'lazy'}));
+    c.append(h('p',{class:'name'},it.name||'Sem nome'));
+    if(it.url)c.append(h('div',{class:'store'},host(it.url)));
+    c.append(h('div',{class:'price'},typeof it.price==='number'?brl.format(it.price):'Preço não informado'));
+    if(it.checkedAt){var dt=new Date(it.checkedAt+'T12:00:00'),stale=(Date.now()-dt.getTime())>7*864e5;
+      c.append(h('div',{class:'store'},(it.priceStore||'Preço')+' · conferido em '+dt.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+(stale?' · pode ter mudado':'')))}
+    var ch=it.cheaper,cl=ch&&safe(ch.url);
+    if(cl&&typeof ch.price==='number'&&(typeof it.price!=='number'||ch.price<it.price))
+      c.append(h('div',{class:'sim'},h('strong',null,'Mais barato em '+(ch.store||host(ch.url))+': '+brl.format(ch.price)),typeof it.price==='number'?' (economiza '+brl.format(it.price-ch.price)+')':'',' ',h('a',{href:cl,target:'_blank',rel:'noopener noreferrer'},'Ver oferta')));
+    var tags=h('div');
+    if(it.soldOut)tags.append(h('span',{class:'tag t-bad'},'Esgotado'));
+    if(it.pending)tags.append(h('span',{class:'tag t-pend'},'Aguardando preço'));
+    if(bought)tags.append(h('span',{class:'tag t-ok'},'Já comprado'));
+    if(tags.childNodes.length)c.append(tags);
+    var r=h('div',{class:'row',style:'margin-top:10px'});
+    if(link&&(canEdit||!bought))r.append(h('a',{class:'btn',href:link,target:'_blank',rel:'noopener noreferrer'},it.url.indexOf('/s?k=')>-1?'Buscar na Amazon':'Ver produto'));
+    var mineHere=mine().indexOf(it.id)>-1;
+    {if(!bought)r.append(h('button',{class:'ok',onclick:function(){toggleMark(it.id,false,c)}},'✓ Comprado'));else if(mineHere)r.append(h('button',{onclick:function(){toggleMark(it.id,true,c)}},'Desmarcar (fui eu)'))}
+    if(canEdit){
+      r.append(h('button',{onclick:function(){db.doc('items/'+it.id).update({soldOut:!it.soldOut})}},it.soldOut?'Voltou ao estoque':'Marcar esgotado'));
+      if(it.soldOut&&sample)r.append(h('button',{class:'pri',onclick:function(){similar(it)}},'Ver semelhantes'));
+      r.append(h('button',{onclick:function(){editId=it.id;editEl=editCard(it);render()}},'Editar'));
+    }
+    c.append(r);
+    var s=sims[it.id];
+    if(s){var box=h('div',{class:'sim'});
+      if(s==='loading')box.append('Pensando em alternativas…');
+      else if(s==='error')box.append('Não consegui gerar sugestões agora.');
+      else{box.append(h('strong',null,'Parecidos com este:'));
+        var ul=h('ul',{style:'padding-left:18px;margin:6px 0 0'});
+        s.forEach(function(x){var q='https://www.google.com/search?tbm=shop&q='+encodeURIComponent(x.nome);
+          ul.append(h('li',null,h('a',{href:q,target:'_blank',rel:'noopener noreferrer'},x.nome),x.motivo?' — '+x.motivo:''))});
+        box.append(ul,h('div',{class:'note'},'Sugestões do Claude, sem preço. Confira no link.'))}
+      c.append(box)}
+    L.append(c)});
+}
+function splitLink(s){var u='',rest=[];String(s||'').split(/\s+/).filter(Boolean).forEach(function(w){if(!u&&(w.indexOf('http://')===0||w.indexOf('https://')===0))u=w;else if(!u&&w.indexOf('.')>0&&w.indexOf('/')>0&&w.indexOf('//')<0)u='https://'+w;else rest.push(w)});if(u.indexOf('http://')===0)u='https://'+u.slice(7);return{url:u,rest:rest.join(' ').replace(/[:|–—-]+$/,'').trim()}}
+function nameFromUrl(u){try{var s=new URL(u).pathname.split('/').filter(function(x){return x.indexOf('-')>0}).sort(function(a,b){return b.length-a.length})[0];if(!s)return '';s=decodeURIComponent(s).split('.')[0].split('-').join(' ').trim();return s.charAt(0).toUpperCase()+s.slice(1)}catch(e){return ''}}
+function num(s){s=s.trim();if(s==='')return null;var v=parseFloat(s.split('.').join('').replace(',','.'));return isNaN(v)?NaN:v}
+function thumb(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,170/im.width,240/im.height),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);cb(cv.toDataURL('image/jpeg',0.72))};im.onerror=function(){cb(null)};im.src=r.result};r.onerror=function(){cb(null)};r.readAsDataURL(file)}
+function editCard(it){
+  var f={},c=h('div',{class:'card'}),msg=h('div',{class:'msg'}),del=false,img=null,ch=it.cheaper||{};
+  function I(k,ph,v){f[k]=h('input',{placeholder:ph,value:v==null?'':v});return h('div',{style:'margin-bottom:8px'},f[k])}
+  function pf(v){return typeof v==='number'?String(v).replace('.',','):''}
+  f.cat=h('select',null,['Livros','Eletrônicos','Casa','Moda','Beleza','Outros'].map(function(k){return h('option',k===(it.cat||'Outros')?{selected:''}:null,k)}));
+  f.file=h('input',{type:'file',accept:'image/*'});
+  f.file.addEventListener('change',function(){var fl=f.file.files[0];if(fl)thumb(fl,function(d){img=d;msg.textContent=d?'Foto pronta. Toque em Salvar.':'Não consegui ler a foto.'})});
+  var rem=h('button',{onclick:function(){if(!del){del=true;rem.textContent='Confirmar remoção';return}db.doc('items/'+it.id).delete();db.doc('marks/'+it.id).delete().catch(function(){});editId=null;editEl=null;render()}},'Remover item');
+  var save=h('button',{class:'pri',onclick:function(){
+    msg.textContent='';
+    var n=f.name.value.trim(),u=splitLink(f.url.value).url||f.url.value.trim(),pr=num(f.price.value),cu=splitLink(f.cu.value).url||f.cu.value.trim(),cp=num(f.cp.value);
+    if(!n){msg.textContent='Informe o nome.';return}
+    if(u&&!safe(u)){msg.textContent='O link precisa começar com https://';return}
+    if(isNaN(pr)||isNaN(cp)){msg.textContent='Preço inválido.';return}
+    if(cu&&(!safe(cu)||cp===null)){msg.textContent='A oferta precisa de link https:// e preço.';return}
+    var upd={name:n,url:u||null,price:pr,cat:f.cat.value,cheaper:cu?{url:cu,price:cp,store:f.cs.value.trim()||host(cu)}:null};
+    if(pr!==(typeof it.price==='number'?it.price:null)){upd.checkedAt=new Date().toLocaleDateString('en-CA');upd.pending=false;if(!it.priceStore&&u)upd.priceStore=host(u)}
+    if(img)upd.img=img;
+    db.doc('items/'+it.id).update(upd).then(function(){editId=null;editEl=null;render()}).catch(function(){msg.textContent='Não foi possível salvar.'});
+  }},'Salvar');
+  var cancel=h('button',{onclick:function(){editId=null;editEl=null;render()}},'Cancelar');
+  c.append(h('p',{class:'name'},'Editar item'),I('name','Nome',it.name),I('url','Link (https://…)',it.url),I('price','Preço (R$)',pf(it.price)),f.cat,
+    h('div',{class:'note'},'Oferta mais barata em outra loja (opcional)'),I('cs','Loja',ch.store),I('cu','Link da oferta',ch.url),I('cp','Preço da oferta (R$)',pf(ch.price)),
+    h('div',{class:'note'},'Trocar foto'),f.file,msg,h('div',{class:'row',style:'margin-top:10px'},save,cancel,rem));
+  return c}
+function mine(){try{return JSON.parse(localStorage.getItem('wl_mine')||'[]')}catch(e){return []}}
+function setMine(a){try{localStorage.setItem('wl_mine',JSON.stringify(a))}catch(e){}}
+function toggleMark(id,was,card){
+  var ref=db.doc('marks/'+id),p=was?ref.delete():ref.get().then(function(s){if(s.exists)throw 0;return ref.set({bought:true})});
+  p.then(function(){var l=mine().filter(function(x){return x!==id});if(!was)l.push(id);setMine(l);render()}).catch(function(e){var m=h('div',{class:'msg'},e===0?'Esse item acabou de ser marcado por outra pessoa.':'Seu acesso é só de leitura. Peça ao dono permissão para interagir.');card.append(m)});
+}
+function similar(it){
+  sims[it.id]='loading';render();
+  sample.json('Sugira 4 produtos semelhantes a "'+String(it.name).slice(0,120)+'" para quem quer comprar uma alternativa. Responda somente com JSON, sem texto extra, no formato [{"nome":"nome específico e pesquisável","motivo":"até 8 palavras"}].',{modelTier:'quick'})
+   .then(function(v){sims[it.id]=Array.isArray(v)?v.slice(0,4).filter(function(x){return x&&typeof x.nome==='string'}):'error';render()})
+   .catch(function(){sims[it.id]='error';render()});
+}
+document.getElementById('add').addEventListener('click',function(){
+  var n=document.getElementById('fn').value.trim(),u=document.getElementById('fu').value.trim(),p=document.getElementById('fp').value.trim().replace(/\./g,'').replace(',','.'),fm=document.getElementById('fm');
+  fm.textContent='';
+  fm.style.color='';
+  var sl=splitLink(u),sn=splitLink(n);
+  if(sl.url){u=sl.url;if(!n&&sl.rest)n=sl.rest}else if(sn.url){u=sn.url;n=sn.rest}
+  if(!n&&!u){fm.textContent='Informe o nome ou o link do produto.';return}
+  if(!n){n=nameFromUrl(u)||'Produto novo'}
+  if(u&&!safe(u)){fm.textContent='O link precisa começar com https://';return}
+  var price=p===''?null:parseFloat(p);
+  if(p!==''&&isNaN(price)){fm.textContent='Preço inválido.';return}
+  db.collection('items').add({name:n,url:u||null,price:price,cat:document.getElementById('fc').value,soldOut:false,pending:!!u&&p==='',createdAt:-Date.now()})
+   .then(function(){['fn','fu','fp'].forEach(function(i){document.getElementById(i).value=''});fm.style.color='var(--ok)';fm.textContent='Adicionado! Ele aparece no topo da lista.';document.getElementById('admin').open=false;window.scrollTo(0,0)})
+   .catch(function(){fm.textContent='Não foi possível salvar. Tente de novo.'});
+});
+var fu=document.getElementById('fu');fu.addEventListener('input',function(){var s=fu.value;if(s.trim().split(/\s+/).length<2&&s.indexOf('http://')!==0)return;var r=splitLink(s);if(r.url){fu.value=r.url;var fn=document.getElementById('fn');if(r.rest&&!fn.value.trim())fn.value=r.rest}});
+document.getElementById('fprice').addEventListener('change',function(e){fprice=e.target.value;render()});
+document.getElementById('fsort').addEventListener('change',function(e){fsort=e.target.value;render()});
+document.getElementById('fhide').addEventListener('change',function(e){fhide=e.target.checked;render()});
+var t=setTimeout(function(){if(!loaded)sub('Demorando para carregar… recarregue a página se persistir.')},10000);
+(async function(){
+  try{var user=await claude.use('user');canEdit=user?await user.canEdit():false}catch(e){}
+  try{sample=await claude.use('sample')}catch(e){}
+  try{db=await claude.use('db')}catch(e){}
+  if(!db){clearTimeout(t);sub('Entre na sua conta para ver esta lista.');return}
+  db.collection('items').onSnapshot(function(s){items=s.docs.map(function(d){var x=d.data();return Object.assign({id:d.id},x)});loaded=true;clearTimeout(t);render()},function(){sub('Não foi possível carregar a lista.')});
+  db.collection('marks').onSnapshot(function(s){marks=new Set(s.docs.map(function(d){return d.id}));render()},function(){});
+})();
+})();
+</script>
+</body>
+</html>
